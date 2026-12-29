@@ -975,6 +975,10 @@ function(
      * @return {Object} jQuery promise
      */
     var show = function(namespace, header, body) {
+        if (!header || !body) {
+            return $.Deferred().resolve().promise();
+        }
+
         if (!body.attr('data-init')) {
             registerEventListeners(header, body);
             body.attr('data-init', true);
